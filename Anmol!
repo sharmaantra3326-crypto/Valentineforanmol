@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Anmol ❤️</title>
+<style>
+    body {
+        margin: 0;
+        font-family: 'Arial', sans-serif;
+        background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+        text-align: center;
+        color: white;
+        overflow: hidden;
+    }
+
+    .container {
+        margin-top: 15%;
+    }
+
+    h1 {
+        font-size: 3rem;
+        animation: fadeIn 2s ease-in-out;
+    }
+
+    p {
+        font-size: 1.5rem;
+        margin: 20px;
+        animation: fadeIn 3s ease-in-out;
+    }
+
+    button {
+        padding: 15px 30px;
+        font-size: 1.2rem;
+        border: none;
+        border-radius: 30px;
+        background: white;
+        color: #ff4b6e;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background: #ff4b6e;
+        color: white;
+        transform: scale(1.1);
+    }
+
+    .hidden-message {
+        display: none;
+        font-size: 1.8rem;
+        margin-top: 20px;
+        animation: fadeIn 2s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+        from {opacity: 0;}
+        to {opacity: 1;}
+    }
+
+    .heart {
+        position: absolute;
+        color: red;
+        font-size: 20px;
+        animation: float 5s linear infinite;
+    }
+
+    @keyframes float {
+        0% {transform: translateY(100vh);}
+        100% {transform: translateY(-10vh);}
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Happy Valentine's Day, Anmol ❤️</h1>
+    <p>You are the most special person in my life.</p>
+    <p>Every moment with you feels magical ✨</p>
+
+    <button onclick="showMessage()">Click to see how much I love you 💌</button>
+
+    <div class="hidden-message" id="loveMessage">
+        I love you more than words can ever explain.  
+        You are my happiness, my peace, and my forever. ❤️
+    </div>
+</div>
+
+<script>
+function showMessage() {
+    document.getElementById("loveMessage").style.display = "block";
+}
+
+// Floating hearts
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 10 + "px";
+    heart.style.animationDuration = Math.random() * 3 + 2 + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 5000);
+}
+
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
